@@ -14,10 +14,10 @@ documentation, and a PortMaster-shaped launcher.
 
 ## Current status
 
-The scaffold and static tooling are ready. A real launch has not yet been
-performed because the development host currently has no Box64, no Weston
-runtime, and no supplied Geometry Wars installation. See
-docs/findings.md for the exact evidence and the first concrete blocker.
+The scaffold, static tooling, and first Wine-based ARM64 runtime bundle are
+ready. The Box64-to-Wine handshake has been exercised under QEMU; a real
+handheld UI launch is still pending. The installed SD-card layout and exact
+runtime/game-file hashes are recorded in docs/findings.md.
 
 This is not yet a distributable PortMaster release. The metadata is an
 experimental scaffold and needs a real ARM64 run, controller validation,
@@ -51,11 +51,14 @@ audio/rendering measurements, artwork, and license review before submission.
 4. For an ARM64 smoke test, provide these local-only runtime files:
 
        port/geometrywars/runtime/box64/box64
+       port/geometrywars/runtime/box64/x64/libgcc_s.so.1
+       port/geometrywars/runtime/box64/x64/libstdc++.so.6
        port/geometrywars/runtime/wine/bin/wine
        port/geometrywars/runtime/wine/bin/wineserver
 
    The Wine tree must be an amd64 WoW64 build that can run 32-bit Windows
-   programs. The PortMaster launcher obtains weston_pkg_0.2.squashfs
+   programs; the launcher creates a `WINEARCH=wow64` prefix. The PortMaster
+   launcher obtains weston_pkg_0.2.squashfs
    through HarbourMaster when the target device supports runtime downloads.
 
 5. Copy port/Geometry Wars.sh and the port/geometrywars/ directory into the
@@ -67,6 +70,7 @@ audio/rendering measurements, artwork, and license review before submission.
 The launcher has small environment overrides for controlled experiments:
 
     GW_BOX64=/path/to/box64
+    GW_BOX64_X64_DIR=/path/to/box64/x64
     GW_WINE_DIR=/path/to/wine
     GW_WINEPREFIX=/path/to/prefix
     GW_WINE_DESKTOP=0

@@ -26,6 +26,7 @@ WESTON_RUNTIME="weston_pkg_0.2.squashfs"
 LOGFILE="$GAMEDIR/log.txt"
 
 BOX64="$RUNTIMEDIR/box64/box64"
+BOX64_X64_DIR="$RUNTIMEDIR/box64/x64"
 WINEDIR="$RUNTIMEDIR/wine"
 WINE="$WINEDIR/bin/wine"
 WINESERVER="$WINEDIR/bin/wineserver"
@@ -35,6 +36,7 @@ WIDTH=640
 HEIGHT=480
 
 [ -n "$GW_BOX64" ] && BOX64="$GW_BOX64"
+[ -n "$GW_BOX64_X64_DIR" ] && BOX64_X64_DIR="$GW_BOX64_X64_DIR"
 [ -n "$GW_WINE_DIR" ] && WINEDIR="$GW_WINE_DIR"
 [ -n "$DISPLAY_WIDTH" ] && WIDTH="$DISPLAY_WIDTH"
 [ -n "$DISPLAY_HEIGHT" ] && HEIGHT="$DISPLAY_HEIGHT"
@@ -63,6 +65,8 @@ done
 [ -z "$missing" ] || fail "Missing game files:$missing. Copy your own Steam files into $GAMEDATA."
 
 [ -f "$BOX64" ] || fail "Box64 is missing: $BOX64"
+[ -f "$BOX64_X64_DIR/libgcc_s.so.1" ] || fail "Box64 support library is missing: $BOX64_X64_DIR/libgcc_s.so.1"
+[ -f "$BOX64_X64_DIR/libstdc++.so.6" ] || fail "Box64 support library is missing: $BOX64_X64_DIR/libstdc++.so.6"
 [ -f "$WINE" ] || fail "WoW64 Wine is missing: $WINE"
 [ -f "$WINESERVER" ] || fail "Wine server is missing: $WINESERVER"
 
@@ -85,6 +89,7 @@ $ESUDO mount "$controlfolder/libs/$WESTON_RUNTIME" "$WESTON_DIR" \
 echo "Geometry Wars Phase 1 launcher"
 echo "game=$GAMEDATA/testapp.exe"
 echo "box64=$BOX64"
+echo "box64-x64=$BOX64_X64_DIR"
 echo "wine=$WINE"
 echo "prefix=$WINEPREFIX"
 printf 'resolution=%sx%s\n' "$WIDTH" "$HEIGHT"
@@ -101,7 +106,7 @@ if [ -z "$WINEDEBUG" ]; then
 fi
 export HOME
 export WINEPREFIX
-export WINEARCH=win64
+export WINEARCH=wow64
 export WINEDEBUG
 export WINELOADER="$WINE"
 export WINESERVER
@@ -111,13 +116,13 @@ run_wine() {
   $ESUDO env \
     HOME="$HOME" \
     WINEPREFIX="$WINEPREFIX" \
-    WINEARCH=win64 \
+    WINEARCH=wow64 \
     WINEDEBUG="$WINEDEBUG" \
     WINELOADER="$WINE" \
     WINESERVER="$WINESERVER" \
     PATH="$WINEDIR/bin:/usr/bin:/bin" \
     BOX64_PATH="$WINEDIR/bin" \
-    BOX64_LD_LIBRARY_PATH="$WINEDIR/lib/wine/x86_64-unix:$WINEDIR/lib:$WINEDIR/lib64" \
+    BOX64_LD_LIBRARY_PATH="$WINEDIR/lib/wine/x86_64-unix:$WINEDIR/lib:$WINEDIR/lib64:$BOX64_X64_DIR" \
     "$WESTON_DIR/westonwrap.sh" headless noop kiosk crusty_glx_gl4es \
     "$BOX64" "$WINE" "$@"
 }

@@ -8,6 +8,7 @@ is not proof that the title screen or usable UI rendered.
 | Target | CFW/driver | Resolution | Renderer | Wine | Box64 | Result | Evidence |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
 | CachyOS x86_64 host | desktop | n/a | n/a | 11.15 | missing | blocked | docs/findings.md |
+| QEMU ARM64 loader | host sysroot | n/a | n/a | 11.13 | 0.3.5 | pass: Wine handshake | docs/findings.md |
 | Generic ARM64 secondary | pending | 640x480 | WineD3D | pending | pending | untested | |
 | Generic ARM64 secondary | pending | native | DXVK | pending | pending | untested | |
 | H700 primary | muOS | 640x480 | WineD3D | pending | pending | untested | |

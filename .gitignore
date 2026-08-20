@@ -11,6 +11,7 @@ port/geometrywars/conf/*
 # committed to this repository.
 port/geometrywars/runtime/box64/*
 !port/geometrywars/runtime/box64/README.md
+!port/geometrywars/runtime/box64/LICENSE.box64.txt
 port/geometrywars/runtime/wine/*
 !port/geometrywars/runtime/wine/README.md
 port/geometrywars/runtime/weston/*

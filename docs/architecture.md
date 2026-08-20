@@ -42,9 +42,10 @@ The launcher:
 
 1. loads PortMaster's control.txt and optional CFW module;
 2. checks the six files required for a direct testapp.exe launch;
-3. checks the local Box64 and WoW64 Wine paths;
+3. checks the local Box64 executable, its x86_64 support libraries, and the
+   WoW64 Wine paths;
 4. obtains and mounts weston_pkg_0.2.squashfs;
-5. creates a prefix under geometrywars/conf/wineprefix;
+5. creates a `WINEARCH=wow64` prefix under geometrywars/conf/wineprefix;
 6. starts testapp.exe from its data directory;
 7. unmounts Weston and calls pm_finish.
 
