@@ -64,7 +64,7 @@ cd "$GAMEDIR" || fail "Could not enter $GAMEDIR"
 mkdir -p "$GAMEDIR/conf" "$HOME" "$WINEPREFIX"
 
 missing=""
-for file in testapp.exe d3dx9_32.dll xinput1_3.dll GW2.baf GW2_Music.baf GW2_PC.dat; do
+for file in testapp.exe Steam.dll d3dx9_32.dll xinput1_3.dll GW2.baf GW2_Music.baf GW2_PC.dat; do
   if [ ! -f "$GAMEDATA/$file" ]; then
     missing="$missing $file"
   fi

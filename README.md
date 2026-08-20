@@ -32,11 +32,15 @@ audio/rendering measurements, artwork, and license review before submission.
        GW2.baf
        GW2_Music.baf
        GW2_PC.dat
+       Steam.dll
        testapp.exe
        xinput1_3.dll
 
-   GeometryWars.exe may also be copied for reference, but the launcher does
-   not use it.
+`Steam.dll` is the 32-bit Steam compatibility DLL. On a Linux Steam
+installation it is commonly available at `~/.local/share/Steam/legacycompat/Steam.dll`.
+Copy it as `Steam.dll`; do not download or commit it.
+GeometryWars.exe may also be copied for reference, but the launcher does
+not use it.
 
 2. Validate the installation:
 

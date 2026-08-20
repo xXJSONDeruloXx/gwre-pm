@@ -17,6 +17,7 @@ except ImportError:
 
 REQUIRED_FILES = (
     "testapp.exe",
+    "Steam.dll",
     "d3dx9_32.dll",
     "xinput1_3.dll",
     "GW2.baf",
@@ -24,7 +25,7 @@ REQUIRED_FILES = (
     "GW2_PC.dat",
 )
 OPTIONAL_FILES = ("GeometryWars.exe",)
-PE32_FILES = ("testapp.exe", "d3dx9_32.dll", "xinput1_3.dll")
+PE32_FILES = ("testapp.exe", "Steam.dll", "d3dx9_32.dll", "xinput1_3.dll")
 BAF_FILES = ("GW2.baf", "GW2_Music.baf")
 
 

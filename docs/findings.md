@@ -161,6 +161,28 @@ symlink-capable device-local path. `GW_WINEPREFIX` remains available for an
 explicit persistent path on a filesystem that supports symlinks. The existing
 card prefix was left intact as diagnostic evidence rather than deleted.
 
+## 2026-08-20: black screen and missing Steam compatibility DLL
+
+The next handheld log confirmed the prefix repair: it recorded
+`prefix=/tmp/geometrywars-wineprefix`, Weston completed startup, and Xwayland
+created its window manager. The screen remained black and the log contained no
+Wine/D3D diagnostics because the launcher uses `WINEDEBUG=-all` by default.
+
+A clean host-Wine visual run isolated the hidden failure. Without a Steam DLL
+beside `testapp.exe`, it displayed a modal `Steam Error` / `Failed to find
+Steam` dialog. Copying the user's 32-bit Steam compatibility DLL from:
+
+    /home/kurt/.local/share/Steam/legacycompat/Steam.dll
+
+to the test directory removed that modal error. The source file is a PE32 DLL,
+385,312 bytes, SHA-256
+`b2000e57123e99bbbe26aaec40cfaf09a4df93959c5148f0db571ed2e3401102`.
+The resulting host Xvfb image was still not handheld rendering proof, but it
+established the missing runtime input before the next device launch.
+
+The launcher and validator now require user-supplied `Steam.dll` beside the
+game executable. It is not committed or redistributed by this repository.
+
 ## 2026-08-19: source/precedent review
 
 The official PortMaster guidance and current Box64 examples were inspected

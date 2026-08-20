@@ -41,7 +41,8 @@ except for requesting the named PortMaster runtime through HarbourMaster.
 The launcher:
 
 1. loads PortMaster's control.txt and optional CFW module;
-2. checks the six files required for a direct testapp.exe launch;
+2. checks the seven files required for a direct testapp.exe launch, including
+   the user-supplied 32-bit `Steam.dll` compatibility library;
 3. checks the local Box64 executable, its x86_64 support libraries, and the
    WoW64 Wine paths;
 4. finds `weston_pkg_0.2.squashfs` across the active PortMaster directory and

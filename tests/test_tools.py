@@ -69,7 +69,7 @@ class ToolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name in REQUIRED_FILES:
-                if name in {"testapp.exe", "d3dx9_32.dll", "xinput1_3.dll"}:
+                if name in {"testapp.exe", "Steam.dll", "d3dx9_32.dll", "xinput1_3.dll"}:
                     (root / name).write_bytes(synthetic_pe32())
                 elif name in {"GW2.baf", "GW2_Music.baf"}:
                     (root / name).write_bytes(b"BANK\0wave\0")
