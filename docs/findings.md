@@ -122,6 +122,27 @@ QEMU user mode, the nested exec of the ARM64 Box64 binary returned
 This is a QEMU recursive-exec boundary rather than title-screen evidence; the
 next meaningful test is the installed launcher on the ARM64 handheld kernel.
 
+## 2026-08-20: crash-log audit and Weston path fix
+
+The only Geometry Wars log present on the mounted card was:
+
+    /run/media/kurt/Lenovo 128G/ports/geometrywars/log.txt
+
+It was five lines, timestamped 2025-11-01, and contained a HarbourMaster
+`Unknown runtime weston_pkg_0.2.squashfs` message plus a missing host-side
+`/opt/muos/extra/muxstart`. Its timestamp and contents predate this install,
+so it is not a fresh handheld crash log; it was preserved as
+`log.predeploy-stale.txt` during redeployment.
+
+The launcher previously checked Weston only at `$controlfolder/libs`. If a
+muOS device selected an internal PortMaster directory while the runtime was on
+the card at `/mnt/mmc/MUOS/PortMaster/libs`, it could incorrectly invoke an
+older HarbourMaster and fail with the observed unknown-runtime message. The
+launcher now searches both the active PortMaster directory and standard muOS
+card paths, logs the selected path, and only invokes HarbourMaster when none
+of those locations contains the image. Log setup now precedes CFW-module and
+controller initialization so those boundaries are captured on the next run.
+
 ## 2026-08-19: source/precedent review
 
 The official PortMaster guidance and current Box64 examples were inspected

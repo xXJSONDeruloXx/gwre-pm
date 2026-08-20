@@ -44,10 +44,16 @@ The launcher:
 2. checks the six files required for a direct testapp.exe launch;
 3. checks the local Box64 executable, its x86_64 support libraries, and the
    WoW64 Wine paths;
-4. obtains and mounts weston_pkg_0.2.squashfs;
+4. finds `weston_pkg_0.2.squashfs` across the active PortMaster directory and
+   the standard muOS card directories, obtains it through HarbourMaster when
+   absent, and mounts it;
 5. creates a `WINEARCH=wow64` prefix under geometrywars/conf/wineprefix;
 6. starts testapp.exe from its data directory;
 7. unmounts Weston and calls pm_finish.
+
+The launcher opens the port log before sourcing the CFW module or initializing
+controller handling, and records the selected PortMaster directory, card
+directory, CFW, and mount capability before continuing.
 
 The default launch uses a 640x480 Wine virtual desktop because this gives a
 stable first compatibility experiment. GW_WINE_DESKTOP=0 allows a direct

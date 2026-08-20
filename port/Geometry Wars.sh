@@ -15,15 +15,22 @@ else
 fi
 
 source "$controlfolder/control.txt"
-[ -f "$controlfolder/mod_$CFW_NAME.txt" ] && source "$controlfolder/mod_$CFW_NAME.txt"
-get_controls
-
 GAMEDIR="/$directory/ports/geometrywars"
 GAMEDATA="$GAMEDIR/gamedata"
 RUNTIMEDIR="$GAMEDIR/runtime"
 WESTON_DIR="/tmp/geometrywars-weston"
 WESTON_RUNTIME="weston_pkg_0.2.squashfs"
 LOGFILE="$GAMEDIR/log.txt"
+
+mkdir -p "$GAMEDIR"
+> "$LOGFILE" && exec > >(tee "$LOGFILE") 2>&1
+echo "controlfolder=$controlfolder"
+echo "directory=/$directory"
+echo "CFW_NAME=${CFW_NAME:-unknown}"
+echo "PM_CAN_MOUNT=${PM_CAN_MOUNT:-unknown}"
+
+[ -f "$controlfolder/mod_$CFW_NAME.txt" ] && source "$controlfolder/mod_$CFW_NAME.txt"
+get_controls
 
 BOX64="$RUNTIMEDIR/box64/box64"
 BOX64_X64_DIR="$RUNTIMEDIR/box64/x64"
@@ -43,8 +50,6 @@ HEIGHT=480
 [ -n "$GW_WINEPREFIX" ] && WINEPREFIX="$GW_WINEPREFIX"
 WINE="$WINEDIR/bin/wine"
 WINESERVER="$WINEDIR/bin/wineserver"
-
-> "$LOGFILE" && exec > >(tee "$LOGFILE") 2>&1
 
 fail() {
   pm_message "$1"
@@ -72,17 +77,45 @@ done
 
 $ESUDO chmod a+x "$BOX64" "$WINE" "$WINESERVER" 2>/dev/null
 
-if [ ! -f "$controlfolder/libs/$WESTON_RUNTIME" ]; then
+WESTON_LIB_DIR="$controlfolder/libs"
+for runtime_dir in \
+  "$controlfolder/libs" \
+  "$XDG_DATA_HOME/PortMaster/libs" \
+  "/mnt/mmc/MUOS/PortMaster/libs" \
+  "/mnt/sdcard/MUOS/PortMaster/libs" \
+  "/roms/ports/PortMaster/libs" \
+  "/roms/ports/portmaster/libs"; do
+  if [ -f "$runtime_dir/$WESTON_RUNTIME" ]; then
+    WESTON_LIB_DIR="$runtime_dir"
+    break
+  fi
+done
+
+if [ ! -f "$WESTON_LIB_DIR/$WESTON_RUNTIME" ]; then
   [ -f "$controlfolder/harbourmaster" ] || fail "PortMaster Weston runtime is missing. Update PortMaster first."
+  echo "Weston runtime not found; asking HarbourMaster for $WESTON_RUNTIME"
   $ESUDO "$controlfolder/harbourmaster" --quiet --no-check runtime_check "$WESTON_RUNTIME"
+  for runtime_dir in \
+    "$controlfolder/libs" \
+    "$XDG_DATA_HOME/PortMaster/libs" \
+    "/mnt/mmc/MUOS/PortMaster/libs" \
+    "/mnt/sdcard/MUOS/PortMaster/libs" \
+    "/roms/ports/PortMaster/libs" \
+    "/roms/ports/portmaster/libs"; do
+    if [ -f "$runtime_dir/$WESTON_RUNTIME" ]; then
+      WESTON_LIB_DIR="$runtime_dir"
+      break
+    fi
+  done
 fi
-[ -f "$controlfolder/libs/$WESTON_RUNTIME" ] || fail "Could not obtain $WESTON_RUNTIME"
+[ -f "$WESTON_LIB_DIR/$WESTON_RUNTIME" ] || fail "Could not obtain $WESTON_RUNTIME"
+echo "weston=$WESTON_LIB_DIR/$WESTON_RUNTIME"
 
 $ESUDO mkdir -p "$WESTON_DIR"
 if [ "$PM_CAN_MOUNT" != "N" ]; then
   $ESUDO umount "$WESTON_DIR" 2>/dev/null
 fi
-$ESUDO mount "$controlfolder/libs/$WESTON_RUNTIME" "$WESTON_DIR" \
+$ESUDO mount "$WESTON_LIB_DIR/$WESTON_RUNTIME" "$WESTON_DIR" \
   || fail "Could not mount $WESTON_RUNTIME"
 [ -f "$WESTON_DIR/westonwrap.sh" ] || fail "Mounted Westonpack has no westonwrap.sh"
 
