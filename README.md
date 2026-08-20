@@ -76,11 +76,13 @@ The launcher has small environment overrides for controlled experiments:
     GW_WINE_DESKTOP=0
     GW_USE_GPTOKEYB=1
 
-The default prefix and HOME live below port/geometrywars/conf/ so generated
-Wine state and saves stay with the port. Native XInput is the default; the
-optional gptokeyb path is only enabled explicitly after a mapping has been
-validated. The launcher records its selected PortMaster/Weston paths and
-startup boundary in `port/geometrywars/log.txt`.
+The default Wine prefix is `/tmp/geometrywars-wineprefix`, because common
+PortMaster SD cards are exFAT and Wine needs symlinks inside the prefix. HOME
+and port-owned state remain below `port/geometrywars/conf/`; set
+`GW_WINEPREFIX` only to a symlink-capable persistent path. Native XInput is the
+default; the optional gptokeyb path is only enabled explicitly after a mapping
+has been validated. The launcher records its selected PortMaster/Weston paths
+and startup boundary in `port/geometrywars/log.txt`.
 
 ## Decision rule
 

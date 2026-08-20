@@ -37,7 +37,9 @@ BOX64_X64_DIR="$RUNTIMEDIR/box64/x64"
 WINEDIR="$RUNTIMEDIR/wine"
 WINE="$WINEDIR/bin/wine"
 WINESERVER="$WINEDIR/bin/wineserver"
-WINEPREFIX="$GAMEDIR/conf/wineprefix"
+# Wine creates built-in DLL links inside a prefix. The SD card is exFAT, so
+# keep the default prefix on the device's symlink-capable internal tmpfs.
+WINEPREFIX="/tmp/geometrywars-wineprefix"
 HOME="$GAMEDIR/conf/home"
 WIDTH=640
 HEIGHT=480

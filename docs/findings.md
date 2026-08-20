@@ -143,6 +143,24 @@ card paths, logs the selected path, and only invokes HarbourMaster when none
 of those locations contains the image. Log setup now precedes CFW-module and
 controller initialization so those boundaries are captured on the next run.
 
+## 2026-08-20: fresh handheld log and Wine prefix failure
+
+The next card launch produced a fresh log. Weston mounted and reached the Wine
+command, so the Weston-path repair is confirmed. Wine then exited with:
+
+    wine: could not load kernel32.dll, status c0000135
+
+The log showed `WINEPREFIX=/mnt/union/ports/geometrywars/conf/wineprefix`.
+On the exFAT card, both `drive_c/windows/system32` and
+`drive_c/windows/syswow64` existed but contained zero entries. Wine prefixes
+use filesystem links for their built-in DLLs; exFAT cannot represent those
+links, leaving Wine unable to resolve `kernel32.dll`.
+
+The launcher now defaults `WINEPREFIX` to `/tmp/geometrywars-wineprefix`, a
+symlink-capable device-local path. `GW_WINEPREFIX` remains available for an
+explicit persistent path on a filesystem that supports symlinks. The existing
+card prefix was left intact as diagnostic evidence rather than deleted.
+
 ## 2026-08-19: source/precedent review
 
 The official PortMaster guidance and current Box64 examples were inspected

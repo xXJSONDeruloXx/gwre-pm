@@ -47,7 +47,8 @@ The launcher:
 4. finds `weston_pkg_0.2.squashfs` across the active PortMaster directory and
    the standard muOS card directories, obtains it through HarbourMaster when
    absent, and mounts it;
-5. creates a `WINEARCH=wow64` prefix under geometrywars/conf/wineprefix;
+5. creates a `WINEARCH=wow64` prefix at the device's symlink-capable
+   `/tmp/geometrywars-wineprefix` by default; `GW_WINEPREFIX` can override it;
 6. starts testapp.exe from its data directory;
 7. unmounts Weston and calls pm_finish.
 
