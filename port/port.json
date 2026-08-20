@@ -1,0 +1,44 @@
+{
+  "version": 4,
+  "name": "geometrywars.zip",
+  "items": [
+    "Geometry Wars.sh",
+    "geometrywars"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Geometry Wars: Retro Evolved (experimental)",
+    "porter": [
+      "gwre-pm contributors"
+    ],
+    "desc": "Experimental PortMaster scaffold for running the original Windows release through Wine amd64 WoW64 and Box64. Users must provide their own Steam files and ARM64 runtime.",
+    "desc_md": "Experimental PortMaster scaffold for running the original Windows release through Wine amd64 WoW64 and Box64. Users must provide their own Steam files and ARM64 runtime.",
+    "inst": "Copy the required files from a legally obtained Steam installation into the port's gamedata folder. This is an experimental scaffold and is not yet a release-quality port.",
+    "inst_md": "Copy the required files from a legally obtained Steam installation into the port's gamedata folder. This is an experimental scaffold and is not yet a release-quality port.",
+    "genres": [
+      "action",
+      "arcade",
+      "shooter"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": true,
+    "runtime": [
+      "weston_pkg_0.2.squashfs"
+    ],
+    "store": [
+      {
+        "name": "Steam",
+        "gameurl": "https://store.steampowered.com/app/8400/Geometry_Wars_Retro_Evolved/"
+      }
+    ],
+    "availability": "paid",
+    "reqs": [
+      "power"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

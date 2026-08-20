@@ -1,0 +1,22 @@
+# User-supplied commercial game files.
+port/geometrywars/gamedata/*
+!port/geometrywars/gamedata/.gitignore
+!port/geometrywars/gamedata/README.md
+
+# Generated Wine state, logs, and local configuration.
+port/geometrywars/conf/*
+!port/geometrywars/conf/.gitignore
+
+# Runtime binaries are supplied by the developer/PortMaster runtime, never
+# committed to this repository.
+port/geometrywars/runtime/box64/*
+!port/geometrywars/runtime/box64/README.md
+port/geometrywars/runtime/wine/*
+!port/geometrywars/runtime/wine/README.md
+port/geometrywars/runtime/weston/*
+!port/geometrywars/runtime/weston/README.md
+
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
