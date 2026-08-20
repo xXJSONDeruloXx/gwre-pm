@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Geometry Wars.sh</path>
+    <name>Geometry Wars: Retro Evolved</name>
+    <desc>Native OpenGW PortMaster port for SBC handhelds. Requires user-supplied GW2.baf and GW2_Music.baf.</desc>
+    <releasedate>20061107T000000</releasedate>
+    <developer>Bizarre Creations</developer>
+    <publisher>Microsoft Game Studios</publisher>
+    <genre>Action, Arcade, Shooter</genre>
+    <image>./geometrywars/cover.png</image>
+  </game>
+</gameList>

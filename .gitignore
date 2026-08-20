@@ -1,23 +1,24 @@
 # User-supplied commercial game files.
-port/geometrywars/gamedata/*
-!port/geometrywars/gamedata/.gitignore
-!port/geometrywars/gamedata/README.md
+ports/geometrywars/geometrywars/gamedata/*
+!ports/geometrywars/geometrywars/gamedata/.gitignore
+!ports/geometrywars/geometrywars/gamedata/README.md
 
-# Generated Wine state, logs, and local configuration.
-port/geometrywars/conf/*
-!port/geometrywars/conf/.gitignore
-
-# Runtime binaries are supplied by the developer/PortMaster runtime, never
-# committed to this repository.
-port/geometrywars/runtime/box64/*
-!port/geometrywars/runtime/box64/README.md
-!port/geometrywars/runtime/box64/LICENSE.box64.txt
-port/geometrywars/runtime/wine/*
-!port/geometrywars/runtime/wine/README.md
-port/geometrywars/runtime/weston/*
-!port/geometrywars/runtime/weston/README.md
-
+# Local diagnostics and Python cache files.
 *.log
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Build products and device-generated state. The H700 executable under
+# ports/geometrywars is the tracked ARM64 release artifact; build copies stay
+# under vendor/opengw and are ignored.
+vendor/opengw/build/
+vendor/opengw/build-h700/
+vendor/opengw/opengw*
+vendor/opengw/scores.sav
+vendor/gl4es/build/
+vendor/gl4es/bin/
+vendor/gl4es/lib/
+ports/geometrywars/geometrywars/log*.txt
+ports/geometrywars/geometrywars/scores.sav
+dist/

@@ -7,7 +7,6 @@ from pathlib import Path
 
 from tools.inspect_baf import inspect_baf, scan_ascii_strings
 from tools.inspect_pe import PEFormatError, parse_pe_bytes
-from tools.validate_game_files import REQUIRED_FILES, validate_game_files
 
 
 def synthetic_pe32() -> bytes:
@@ -64,27 +63,6 @@ class ToolTests(unittest.TestCase):
             ["BANK", "GW2_ingame", "Mixer"],
         )
         self.assertEqual(scan_ascii_strings(b"abcd\0xy\0"), [{"offset": 0, "text": "abcd"}])
-
-    def test_validator_accepts_synthetic_required_set(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in REQUIRED_FILES:
-                if name in {"testapp.exe", "Steam.dll", "d3dx9_32.dll", "xinput1_3.dll"}:
-                    (root / name).write_bytes(synthetic_pe32())
-                elif name in {"GW2.baf", "GW2_Music.baf"}:
-                    (root / name).write_bytes(b"BANK\0wave\0")
-                else:
-                    (root / name).write_bytes(b"GW2_PC\0")
-            result = validate_game_files(root, strict=True)
-        self.assertTrue(result["ok"], result)
-        self.assertEqual(result["errors"], [])
-
-    def test_validator_reports_missing_game_files(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            result = validate_game_files(directory, strict=True)
-        self.assertFalse(result["ok"])
-        self.assertEqual(len(result["errors"]), len(REQUIRED_FILES))
-
 
 if __name__ == "__main__":
     unittest.main()

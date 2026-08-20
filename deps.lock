@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "dependencies": {
+    "opengw": {
+      "repository": "https://github.com/capehill/opengw",
+      "commit": "aaee6c2cac391ffcbd01b697d939db15869eaea4",
+      "path": "vendor/opengw",
+      "license": "GPL-3.0-or-later"
+    },
+    "gl4es": {
+      "repository": "https://github.com/ptitSeb/gl4es",
+      "version": "1.1.7",
+      "commit": "81547d986798e876de8b434193920b606a72363f",
+      "path": "vendor/gl4es",
+      "license": "MIT"
+    }
+  }
+}
