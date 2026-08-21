@@ -97,7 +97,7 @@ game::game()
         mSound->loadBankTrack(musicBank, name, track, volume, loop);
     };
 
-    music("GW2_ingame", SOUNDID_MUSICLOOP, .2f, true);
+    music("GW2_ingame", SOUNDID_MUSICLOOP, .75f, true);
     music("GW2_UI", SOUNDID_MENU_MUSICLOOP, .2f, true);
     sfx("UI_Confirm", SOUNDID_MENU_SELECT, .2f);
     sfx("SFX_ambience", SOUNDID_BACKGROUND_NOISELOOP, .2f, true);
@@ -138,9 +138,9 @@ game::game()
 
     sfx("Enemy_explode", SOUNDID_ENEMYHIT, .5f);
     sfx("Mayfly", SOUNDID_MAYFLIES, .1f, true);
-    sfx("Fire_normal", SOUNDID_PLAYERFIRE1, .9f, true);
-    sfx("Fire_triway", SOUNDID_PLAYERFIRE2, .5f, true);
-    sfx("Fire_Hispeed", SOUNDID_PLAYERFIRE3, .8f, true);
+    sfx("Fire_normal", SOUNDID_PLAYERFIRE1, .40f, true);
+    sfx("Fire_triway", SOUNDID_PLAYERFIRE2, .25f, true);
+    sfx("Fire_Hispeed", SOUNDID_PLAYERFIRE3, .35f, true);
 
     mSound->startSound();
 
